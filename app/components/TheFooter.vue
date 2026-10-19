@@ -1,5 +1,9 @@
 <template>
-    <footer class="footer">
+    <!-- Custom Editorial Footer for Home Page -->
+    <HomeFooter v-if="isHomePage" />
+
+    <!-- Standard Footer for Other Pages -->
+    <footer v-else class="footer">
         <div class="container footer-content">
             <div class="footer-grid">
                 <!-- Column 1: Let's work together -->
@@ -36,6 +40,12 @@
                             </li>
                             <li>
                                 <NuxtLink to="/resume" class="footer-link">Resume</NuxtLink>
+                            </li>
+                            <li>
+                                <NuxtLink to="/privacy" class="footer-link">Privacy Policy</NuxtLink>
+                            </li>
+                            <li>
+                                <NuxtLink to="/terms" class="footer-link">Terms of Service</NuxtLink>
                             </li>
                         </ul>
 
@@ -86,6 +96,8 @@
 </template>
 
 <script setup lang="ts">
+const route = useRoute();
+const isHomePage = computed(() => route.path === '/');
 const { resume } = useResume();
 </script>
 

@@ -161,6 +161,101 @@ a:hover {
   transform: translateY(0);
 }
 
+/* =========================================
+   STORYTELLING SCROLL ANIMATIONS (NON-HERO)
+   1. Fade in and blur out (.story-fade-blur)
+   2. Slide in from bottom and blur out (.story-slide-blur)
+   3. Slide in from bottom (.story-slide-up)
+   Slowed down, cinematic, step-by-step on scroll
+   ========================================= */
+
+.story-step {
+  pointer-events: none;
+  will-change: opacity, transform, filter;
+}
+
+.story-step.is-revealed {
+  pointer-events: auto;
+}
+
+/* 1. Fade in and blur out */
+.story-fade-blur {
+  opacity: 0;
+  filter: blur(20px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter;
+}
+
+.story-fade-blur.is-revealed {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+/* 2. Slide in from bottom and blur out */
+.story-slide-blur {
+  opacity: 0;
+  transform: translateY(50px);
+  filter: blur(16px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.story-slide-blur.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+/* 3. Slide in from bottom */
+.story-slide-up {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.story-slide-up.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-fade-blur,
+  .story-slide-blur,
+  .story-slide-up {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   FULL-SCREEN SECTION PRESENTATION
+   Screen changes from section to section on scroll (no smooth scroll)
+   ========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.section-screen {
+  width: 100%;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Stagger Delays */
 .delay-100 {
   transition-delay: 100ms;
