@@ -177,11 +177,8 @@ onMounted(() => {
                     <NuxtLink to="/about" class="nav-large-item" @click="closeMenu">
                         <span class="link-label">About</span>
                     </NuxtLink>
-                    <NuxtLink to="/resume" class="nav-large-item" @click="closeMenu">
-                        <span class="link-label">Resume</span>
-                    </NuxtLink>
                     <NuxtLink to="/projects" class="nav-large-item" @click="closeMenu">
-                        <span class="link-label">Portfolio</span>
+                        <span class="link-label">Projects</span>
                     </NuxtLink>
                     <NuxtLink to="/experience" class="nav-large-item" @click="closeMenu">
                         <span class="link-label">Experience</span>
@@ -193,6 +190,20 @@ onMounted(() => {
 
                 <!-- Right: Other texts with Slide-In From Base -->
                 <div class="menu-info-column">
+                    <div class="info-block">
+                        <h4 class="info-heading">Resume / CV</h4>
+                        <NuxtLink to="/resume" class="info-link resume-accent" @click="closeMenu">
+                            View Resume ↗
+                        </NuxtLink>
+                        <a 
+                            href="/Pushkar_Patil_resume.pdf" 
+                            download="Pushkar_Patil_Resume.pdf" 
+                            class="info-link resume-sublink"
+                        >
+                            Download PDF ↓
+                        </a>
+                    </div>
+
                     <div class="info-block">
                         <h4 class="info-heading">Contact Details</h4>
                         <a 
@@ -444,7 +455,7 @@ onMounted(() => {
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
-    padding: calc(var(--nav-height) + 3rem) clamp(2rem, 5vw, 5rem) clamp(2rem, 4vw, 3rem);
+    padding: calc(var(--nav-height) + 1.5rem) clamp(2rem, 5vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -455,9 +466,10 @@ onMounted(() => {
 .menu-main-row {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 4rem;
-    padding-top: clamp(1rem, 3vw, 2.5rem);
+    margin: auto 0;
+    padding: 2rem 0;
 }
 
 /* =========================================
@@ -519,14 +531,12 @@ onMounted(() => {
 .menu-overlay.is-open .nav-large-item:nth-child(2) { transition-delay: 0.48s; }
 .menu-overlay.is-open .nav-large-item:nth-child(3) { transition-delay: 0.61s; }
 .menu-overlay.is-open .nav-large-item:nth-child(4) { transition-delay: 0.74s; }
-.menu-overlay.is-open .nav-large-item:nth-child(5) { transition-delay: 0.87s; }
 
 /* OPPOSITE ANIMATION ON EXIT: Reverse stagger descending back to base & blurring */
-.menu-overlay:not(.is-open) .nav-large-item:nth-child(5) { transition-delay: 0.00s; }
-.menu-overlay:not(.is-open) .nav-large-item:nth-child(4) { transition-delay: 0.07s; }
-.menu-overlay:not(.is-open) .nav-large-item:nth-child(3) { transition-delay: 0.14s; }
-.menu-overlay:not(.is-open) .nav-large-item:nth-child(2) { transition-delay: 0.21s; }
-.menu-overlay:not(.is-open) .nav-large-item:nth-child(1) { transition-delay: 0.28s; }
+.menu-overlay:not(.is-open) .nav-large-item:nth-child(4) { transition-delay: 0.00s; }
+.menu-overlay:not(.is-open) .nav-large-item:nth-child(3) { transition-delay: 0.07s; }
+.menu-overlay:not(.is-open) .nav-large-item:nth-child(2) { transition-delay: 0.14s; }
+.menu-overlay:not(.is-open) .nav-large-item:nth-child(1) { transition-delay: 0.21s; }
 
 /* =========================================
    OTHER TEXTS: SLIDE IN FROM BASE
@@ -563,11 +573,13 @@ onMounted(() => {
                 opacity 0.9s ease-out;
 }
 
-.menu-overlay.is-open .info-block:nth-child(1) { transition-delay: 0.65s; }
-.menu-overlay.is-open .info-block:nth-child(2) { transition-delay: 0.80s; }
+.menu-overlay.is-open .info-block:nth-child(1) { transition-delay: 0.55s; }
+.menu-overlay.is-open .info-block:nth-child(2) { transition-delay: 0.70s; }
+.menu-overlay.is-open .info-block:nth-child(3) { transition-delay: 0.85s; }
 
-.menu-overlay:not(.is-open) .info-block:nth-child(1) { transition-delay: 0.14s; }
+.menu-overlay:not(.is-open) .info-block:nth-child(3) { transition-delay: 0.00s; }
 .menu-overlay:not(.is-open) .info-block:nth-child(2) { transition-delay: 0.07s; }
+.menu-overlay:not(.is-open) .info-block:nth-child(1) { transition-delay: 0.14s; }
 
 .info-heading {
     color: #ffffff;
@@ -587,8 +599,19 @@ onMounted(() => {
 
 /* Gold/Warm accent matching the provided design */
 .email-accent,
-.phone-accent {
+.phone-accent,
+.resume-accent {
     color: #c5a880;
+}
+
+.resume-sublink {
+    color: #888888;
+    font-size: 0.85rem;
+    transition: color 0.25s ease;
+}
+
+.resume-sublink:hover {
+    color: #ffffff;
 }
 
 .info-link:hover {
@@ -606,7 +629,7 @@ onMounted(() => {
 .menu-footer-row {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     padding-top: 1.5rem;
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    margin-top: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -683,8 +706,9 @@ onMounted(() => {
 @media (max-width: 900px) {
     .menu-main-row {
         flex-direction: column;
-        gap: 3rem;
-        padding-top: 0.5rem;
+        align-items: flex-start;
+        gap: 2.5rem;
+        padding: 1.5rem 0;
     }
 
     .menu-info-column {
@@ -697,7 +721,7 @@ onMounted(() => {
 
 @media (max-width: 640px) {
     .menu-wrapper {
-        padding: calc(var(--nav-height) + 2rem) 1.5rem 2rem 1.5rem;
+        padding: calc(var(--nav-height) + 1.25rem) 1.5rem 1.5rem 1.5rem;
     }
 
     .nav-container {

@@ -33,10 +33,7 @@
             "description": "For the past 6 years, I have focused on one simple thing: bridging the gap between technical execution and business strategy. As a result of this focus, I have developed unique expertise in architecting high-value data ecosystems that accelerate operational efficiency."
         },
         "about_me": [
-            "I sit at the intersection of technology and business strategy, translating complex data ecosystems into actionable insights. My journey began in electronics engineering at VJTI, evolving through hands-on data engineering at Deloitte, and refining into strategic leadership with an MBA from IIM Udaipur.",
-            "Growing up across diverse cities in Maharashtra - from the bustling streets of Mumbai to the cultural heart of Pune - has shaped my ability to adapt and connect with people from all walks of life. This adaptability is my superpower in navigating the ever-changing tech landscape.",
-            "Beyond the desk, I bring the same discipline and competitive spirit that I honed as a National-level skater. Representing my team on the rink taught me resilience, precision, and the value of showing up every single day.",
-            "Today, I'm a builder at heart - whether it's architecting cost-saving cloud solutions or creating spaces for unfiltered expression like Madaatih. I believe in the power of automation to not just save costs, but to unlock human potential for deeper innovation."
+            "I operate at the intersection of technology and business strategy, translating complex data ecosystems into measurable commercial direction. A foundation in electronics engineering from VJTI and hands-on data engineering at Deloitte evolved into strategic leadership with an MBA from IIM Udaipur. Today, as a Technology Strategy Consultant at Accenture Strategy, I advise enterprise leaders on technology economics, cloud optimization, and modern data platforms, bridging technical execution directly with executive goals. Formed by the contrasting energies of Mumbai and Pune, I bring an agile, cross-functional fluency to every initiative, using intelligent automation not simply to cut overhead, but to give teams the freedom to drive higher-order innovation."
         ]
     },
     "work": [
@@ -117,22 +114,125 @@
     ],
     "projects": [
         {
+            "id": "tvi",
+            "name": "Technology Value Intelligence",
+            "shortName": "TVI",
+            "tagline": "Local-First Graph Analytics & Enterprise Value Realization Engine",
+            "category": "Enterprise FinOps & TBM",
+            "description": "Architected a high-throughput, local-first analytical engine that unifies Technology Business Management (TBM) and multi-cloud FinOps through relational Knowledge Graphs. Models complex enterprise dependency graphs across cloud infrastructure, application topologies, shared service pools, and business capabilities—transforming retroactive cost accounting into real-time, relationship-aware unit economics and strategic capital allocation.",
+            "url": "https://github.com/patilpushkarp/technology-value-intelligence",
+            "githubUrl": "https://github.com/patilpushkarp/technology-value-intelligence",
+            "image": "/projects/tvi.jpg",
+            "bannerTag": "KNOWLEDGE GRAPH // TBM & FINOPS",
+            "featured": true,
+            "startDate": "2024-08",
+            "endDate": "Present",
+            "highlights": [
+                "Graph-Native Cost Attribution",
+                "Multi-Cloud FinOps & TBM",
+                "Local-First DuckDB Engine"
+            ]
+        },
+        {
+            "id": "iti-h",
+            "name": "ITI-H",
+            "shortName": "iti-h",
+            "tagline": "Geospatial Remote Sensing & Precision Agricultural Intelligence",
+            "category": "Geospatial AI & Remote Sensing",
+            "description": "Engineered an enterprise geospatial remote-sensing platform combining Sentinel-2 and Landsat 8 satellite telemetry for predictive crop intelligence and regional commodity pricing. Processes multi-spectral imagery to compute Normalized Difference Vegetation Index (NDVI) canopy health metrics, root-zone soil moisture gradients, and carbon sequestration estimates, providing hyper-local agronomic decision support and yield simulation models.",
+            "url": "https://www.iti-h.com",
+            "liveUrl": "https://www.iti-h.com",
+            "image": "/projects/iti-h.jpg",
+            "bannerTag": "SATELLITE TELEMETRY // NDVI ANALYTICS",
+            "featured": true,
+            "startDate": "2024-03",
+            "endDate": "Present",
+            "highlights": [
+                "Multi-Spectral Satellite Telemetry",
+                "NDVI & Soil Hydrology Pipelines",
+                "Yield Simulation & Carbon Models"
+            ]
+        },
+        {
+            "id": "madaatih",
             "name": "Madaatih",
-            "description": "A minimalist webapp for unfiltered thoughts. Developed using Nuxt.js and Supabase for capturing and sharing unfiltered thoughts.",
-            "startDate": "2025-11",
-            "endDate": "Present"
+            "shortName": "Madaatih",
+            "tagline": "Brutalist Editorial Architecture & Philosophical Digital Garden",
+            "category": "Editorial Architecture & Systems",
+            "description": "A bespoke digital garden and editorial publishing platform designed for long-form essays, systemic scribbles, and architectural philosophy. Built with Nuxt 3, Supabase, and custom typography, the architecture features pure distraction-free reading modes, typographic baseline rhythms, relational concept tag graphs, and instant serverless full-text indexing, providing a contemplative sanctuary for unfiltered systemic thought.",
+            "url": "https://www.madaatih.com",
+            "liveUrl": "https://www.madaatih.com",
+            "image": "/projects/madaatih.svg",
+            "bannerTag": "EDITORIAL ESSAYS // DIGITAL GARDEN",
+            "featured": true,
+            "startDate": "2023-11",
+            "endDate": "Present",
+            "highlights": [
+                "Nuxt 3 & Edge Data Architecture",
+                "Distraction-Free Typographic Engine",
+                "Bi-directional Knowledge Linking"
+            ]
         },
         {
-            "name": "Trading bot for Options trading",
-            "description": "Created a system using python and postgres for trading options using the Zerodha API with attention to fallback mechanisms and best practices.",
-            "startDate": "2023-03",
-            "endDate": "2023-07"
+            "id": "index-study",
+            "name": "Global Index Study",
+            "shortName": "Index Study",
+            "tagline": "Institutional Macro Equity Observatory & Crisis Stress Testing Lab",
+            "category": "Quantitative Finance & Analytics",
+            "description": "Developed a quantitative financial intelligence platform monitoring 18 benchmark equity indices across the Americas, EMEA, and APAC. Features high-performance Apache ECharts multi-index rebased normalizations, rolling volatility surfaces, dynamic cross-asset correlation heatmaps, and a historical crisis stress simulator comparing modern drawdown regimes against the 2008 GFC, 2000 Dot-Com, and 2020 Liquidity Shocks.",
+            "url": "https://github.com/patilpushkarp/index-study",
+            "githubUrl": "https://github.com/patilpushkarp/index-study",
+            "liveUrl": "https://patilpushkarp.github.io/index-study/",
+            "image": "/projects/index-study.svg",
+            "bannerTag": "QUANTITATIVE ANALYTICS // APACHE ECHARTS",
+            "featured": true,
+            "startDate": "2024-01",
+            "endDate": "Present",
+            "highlights": [
+                "18 Global Equity Benchmarks",
+                "Dynamic Correlation Surfaces",
+                "Historical Macro Stress Lab"
+            ]
         },
         {
-            "name": "Social Media Analysis for Banks and NBFCs",
-            "description": "Performed sentiment analysis on Twitter posts regarding banking services using Python and Twitter API.",
-            "startDate": "2023-01",
-            "endDate": "2023-04"
+            "id": "agada",
+            "name": "Agada Health",
+            "shortName": "agada.fit",
+            "tagline": "Clinical Nutritional Toxicology & Metabolic Processing Classification",
+            "category": "HealthTech & Clinical Toxicology",
+            "description": "Created a preventive healthtech and food toxicology platform that deconstructs commercial packaged goods to uncover industrial emulsifiers, hidden micro-contaminants, and endocrine-disrupting additives. Evaluates food products through automated NOVA ultra-processing classification, glycemic impact indexing, and gut-barrier toxicity markers to guide consumers toward unadulterated whole-food alternatives.",
+            "url": "https://www.agada.fit",
+            "liveUrl": "https://www.agada.fit",
+            "image": "/projects/agada.svg",
+            "bannerTag": "CLINICAL TOXICOLOGY // NOVA SCORING",
+            "featured": true,
+            "startDate": "2024-05",
+            "endDate": "Present",
+            "highlights": [
+                "Automated NOVA Processing Index",
+                "Toxicology & Preservative Screening",
+                "Metabolic & Gut-Barrier Scoring"
+            ]
+        },
+        {
+            "id": "vedanam",
+            "name": "Vedanam",
+            "shortName": "vedanam.xyz",
+            "tagline": "Sacred Architectural Heritage & Curated Classical Sanctuaries",
+            "category": "Luxury Travel & Cultural Curation",
+            "description": "An editorial cultural preservation and heritage exploration platform celebrating India's timeless architectural sacred geometry, ancient stone sanctums, remote Himalayan monasteries, and royal palaces. Features immersive storytelling, geospatial proximity mapping, seasonal pilgrimage route planning, and interactive showcases of endangered classical craft traditions.",
+            "url": "https://www.vedanam.xyz",
+            "liveUrl": "https://www.vedanam.xyz",
+            "image": "/projects/vedanam.jpg",
+            "bannerTag": "SACRED ARCHITECTURE // LUXURY RETREATS",
+            "featured": true,
+            "startDate": "2024-06",
+            "endDate": "Present",
+            "highlights": [
+                "Sacred Sanctum & Palace Collections",
+                "Geospatial Proximity & Route Maps",
+                "Endangered Artisanal Guilds"
+            ]
         }
     ],
     "education": [

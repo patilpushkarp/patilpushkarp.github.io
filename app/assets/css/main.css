@@ -256,6 +256,14 @@ html {
   justify-content: center;
 }
 
+@media (max-width: 860px) {
+  .section-screen {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+  }
+}
+
 /* Stagger Delays */
 .delay-100 {
   transition-delay: 100ms;

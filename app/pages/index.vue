@@ -79,12 +79,11 @@
                                 </div>
                             </div>
 
-                            <!-- 2. Deloitte (Till 2022) - Text Top, Icon Bottom -->
+                            <!-- 2. Deloitte (Till 2022) - Text Top, Icon + Summary Bottom -->
                             <div class="timeline-node node-even node-2 story-step story-slide-blur">
                                 <div class="node-content top">
                                     <h4 class="node-title">Deloitte</h4>
                                     <p class="node-sub">Consultant (Data & Cloud)<br>2018 – 2022</p>
-                                    <p class="node-summary">Built enterprise AWS data pipelines, reducing processing time by 66% and saving $20M.</p>
                                 </div>
 
                                 <div class="node-dot"></div>
@@ -96,6 +95,17 @@
                                             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
                                             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
                                         </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Summary Section Below the Timeline Axis (Utilizing Blank Space) -->
+                                <div class="node-bottom-summary">
+                                    <div class="summary-connector-stem"></div>
+                                    <div class="node-summary-card">
+                                        <p class="node-summary">
+                                            <span class="summary-bullet" aria-hidden="true">✦</span>
+                                            <span>Engineered enterprise AWS data pipelines, automating ETL workflows and transforming complex healthcare datasets.</span>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -119,12 +129,11 @@
                                 </div>
                             </div>
 
-                            <!-- 4. Accenture Strategy (Present) - Text Top, Icon Bottom -->
+                            <!-- 4. Accenture Strategy (Present) - Text Top, Icon + Summary Bottom -->
                             <div class="timeline-node node-even node-4 story-step story-slide-blur">
                                 <div class="node-content top">
                                     <h4 class="node-title">Accenture</h4>
                                     <p class="node-sub">Strategy Consultant<br>2023 – Present</p>
-                                    <p class="node-summary">Governed ~$100M monthly IT spend via TBM & FinOps, automating cloud pipelines into Apptio.</p>
                                 </div>
 
                                 <div class="node-dot"></div>
@@ -140,6 +149,17 @@
                                             <path d="m9.17 14.83-4.24 4.24"/>
                                             <circle cx="12" cy="12" r="2"/>
                                         </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Summary Section Below the Timeline Axis (Utilizing Blank Space) -->
+                                <div class="node-bottom-summary">
+                                    <div class="summary-connector-stem"></div>
+                                    <div class="node-summary-card">
+                                        <p class="node-summary">
+                                            <span class="summary-bullet" aria-hidden="true">✦</span>
+                                            <span>Led TBM and FinOps strategy, building automated data pipelines to integrate multi-cloud spend into Apptio.</span>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -840,7 +860,7 @@ onUnmounted(() => {
 }
 
 .milestones-header {
-    margin-bottom: 2rem;
+    margin-bottom: clamp(0.75rem, 1.8vh, 1.4rem);
     text-align: left;
 }
 
@@ -874,7 +894,7 @@ onUnmounted(() => {
 .timeline-wrapper {
     width: 100%;
     overflow: visible;
-    padding: 1rem 0 2rem;
+    padding: 0.5rem 0 1rem;
 }
 
 .timeline-container {
@@ -883,7 +903,7 @@ onUnmounted(() => {
     max-width: 100%;
     display: flex;
     align-items: center;
-    padding: 2.5rem 0;
+    padding: 1.25rem 0;
     box-sizing: border-box;
 }
 
@@ -917,8 +937,8 @@ onUnmounted(() => {
     position: relative;
     flex: 1 1 0px;
     min-width: 0;
-    max-width: 230px;
-    height: 340px;
+    max-width: 260px;
+    height: clamp(340px, 46vh, 390px);
     justify-content: center;
 }
 
@@ -979,13 +999,13 @@ onUnmounted(() => {
 
 .connector-line {
     width: 1.5px;
-    height: 45px;
+    height: 26px;
     background-color: #e5e7eb;
 }
 
 .node-badge {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     border: 1.5px solid #d1d5db;
     background-color: #ffffff;
@@ -1027,26 +1047,29 @@ onUnmounted(() => {
 }
 
 .node-icon {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
 }
 
 /* Text Content */
 .node-content {
     position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     width: 100%;
-    max-width: 230px;
+    max-width: 255px;
     text-align: center;
-    padding: 0 0.35rem;
+    padding: 0 0.25rem;
     box-sizing: border-box;
+    z-index: 5;
 }
 
 .node-content.top {
-    bottom: calc(50% + 22px);
+    bottom: calc(50% + 18px);
 }
 
 .node-content.bottom {
-    top: calc(50% + 22px);
+    top: calc(50% + 18px);
 }
 
 .node-title {
@@ -1091,17 +1114,94 @@ onUnmounted(() => {
     font-weight: 400;
 }
 
-.node-summary {
-    font-size: 0.72rem;
-    color: #4b5563;
-    line-height: 1.35;
-    margin-top: 0.35rem;
-    font-weight: 400;
-    transition: color 0.3s ease;
+/* Bottom Executive Summary Section (Utilizing the blank space below timeline) */
+.node-bottom-summary {
+    position: absolute;
+    top: calc(50% + 79px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    pointer-events: auto;
 }
 
-.timeline-node:hover .node-summary {
-    color: #111827;
+.summary-connector-stem {
+    width: 1.5px;
+    height: 8px;
+    background-color: #e5e7eb;
+    transition: background-color 0.3s ease;
+}
+
+.node-2:hover .summary-connector-stem {
+    background-color: #059669;
+}
+
+.node-4:hover .summary-connector-stem {
+    background-color: #7c3aed;
+}
+
+.node-summary-card {
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    text-align: left;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.node-2 .node-summary-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    border-color: #bbf7d0;
+}
+
+.node-4 .node-summary-card {
+    background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+    border-color: #e9d5ff;
+}
+
+.timeline-node:hover .node-summary-card {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.node-2:hover .node-summary-card {
+    border-color: #059669;
+}
+
+.node-4:hover .node-summary-card {
+    border-color: #7c3aed;
+}
+
+.node-summary {
+    font-size: clamp(0.74rem, 0.8vw, 0.8rem);
+    color: #1f2937;
+    line-height: 1.4;
+    font-weight: 500;
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+}
+
+.summary-bullet {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    flex-shrink: 0;
+}
+
+.node-2 .summary-bullet {
+    color: #059669;
+}
+
+.node-4 .summary-bullet {
+    color: #7c3aed;
 }
 
 /* Final Node - Big Black Circle */
@@ -1575,6 +1675,22 @@ onUnmounted(() => {
         width: 100%;
         max-width: 100%;
         padding: 0;
+        left: auto;
+        transform: none;
+    }
+
+    .node-bottom-summary {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+        left: auto;
+        top: auto;
+        margin-top: 0.6rem;
+    }
+
+    .summary-connector-stem {
+        display: none;
     }
 
     .timeline-final-node {
@@ -1661,7 +1777,7 @@ onUnmounted(() => {
 
 @media (min-width: 861px) {
     .milestones-section.section-screen {
-        padding: clamp(2rem, 3.8vh, 3.5rem) 0;
+        padding: clamp(1rem, 2vh, 2rem) 0;
     }
     .about-statement-section.section-screen {
         padding: clamp(2.5rem, 4.5vh, 4rem) 0;

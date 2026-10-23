@@ -49,10 +49,21 @@ export interface Work {
 }
 
 export interface Project {
+    id?: string;
     name: string;
+    shortName?: string;
+    tagline?: string;
+    category?: string;
     description: string;
+    url?: string;
+    githubUrl?: string;
+    liveUrl?: string;
+    image?: string;
+    bannerTag?: string;
+    featured?: boolean;
     startDate: string;
     endDate: string;
+    highlights?: string[];
 }
 
 export interface Education {
