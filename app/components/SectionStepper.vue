@@ -223,8 +223,8 @@ function navigateStep(direction: number) {
     font-weight: 500;
 }
 
-/* Hidden on mobile to prevent blocking content */
-@media (max-width: 860px) {
+/* Hidden on tablets/mobile to prevent blocking content */
+@media (max-width: 1120px) {
     .section-stepper {
         display: none !important;
     }

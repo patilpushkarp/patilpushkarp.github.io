@@ -43,11 +43,11 @@
                         </div>
 
                         <!-- LinkedIn -->
-                        <div v-if="resume?.basics?.profiles?.find(p => p.network === 'LinkedIn')"
+                        <div v-if="resume?.basics?.profiles?.find(p => p.network.toLowerCase() === 'linkedin')"
                             class="connect-card-wrapper story-step story-slide-up">
-                            <a :href="resume?.basics?.profiles?.find(p => p.network === 'LinkedIn')?.url"
-                                target="_blank" class="connect-card">
-                                <div class="card-dot orange"></div>
+                            <a :href="resume?.basics?.profiles?.find(p => p.network.toLowerCase() === 'linkedin')?.url"
+                                target="_blank" rel="noopener noreferrer" class="connect-card">
+                                <div class="card-dot blue"></div>
                                 <div class="card-info">
                                     <span class="card-title">LinkedIn</span>
                                     <span class="card-desc">Let's connect</span>
@@ -57,11 +57,11 @@
                         </div>
 
                         <!-- GitHub -->
-                        <div v-if="resume?.basics?.profiles?.find(p => p.network === 'Github')"
+                        <div v-if="resume?.basics?.profiles?.find(p => p.network.toLowerCase() === 'github')"
                             class="connect-card-wrapper story-step story-slide-up">
-                            <a :href="resume?.basics?.profiles?.find(p => p.network === 'Github')?.url"
-                                target="_blank" class="connect-card">
-                                <div class="card-dot black"></div>
+                            <a :href="resume?.basics?.profiles?.find(p => p.network.toLowerCase() === 'github')?.url"
+                                target="_blank" rel="noopener noreferrer" class="connect-card">
+                                <div class="card-dot pink"></div>
                                 <div class="card-info">
                                     <span class="card-title">GitHub</span>
                                     <span class="card-desc">Check my code</span>
@@ -170,6 +170,16 @@
 <script setup lang="ts">
 const { resume } = useResume();
 
+useHead({
+    title: 'About | Pushkar Patil',
+    meta: [
+        {
+            name: 'description',
+            content: 'Background, working principles, education, and selected projects of Pushkar Patil, Technology Strategy Consultant.'
+        }
+    ]
+});
+
 const aboutMeSummary = computed(() => {
     if (resume.value?.basics?.about_me && resume.value.basics.about_me.length > 0) {
         return resume.value.basics.about_me[0];
@@ -201,7 +211,7 @@ const getCardStyle = (index: number, institution: string) => {
     return {
         top: `${150 + (index * headerHeight)}px`,  // Each card sticks below previous header
         zIndex: index + 1,
-        backgroundImage: `linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)), url(${getSchoolImage(institution)})`
+        backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.68) 100%), url(${getSchoolImage(institution)})`
     };
 };
 
@@ -579,8 +589,7 @@ onUnmounted(() => {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    display: inline-block;
-    padding-right: 0.06em;
+    display: inline;
 }
 
 .pill-badge {
@@ -662,13 +671,14 @@ onUnmounted(() => {
     display: block;
 }
 
-/* Yellow Landscape Card (Overlaps Backward) */
+/* Monochrome Landscape Card (Overlaps Backward) */
 .card-landscape-yellow {
     position: relative;
     z-index: 1;
     flex: 1;
     margin-left: -120px;
-    background: #F3EFE0;
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
     border-radius: 2rem;
     padding: clamp(2.2rem, 3vw, 3rem) clamp(2.5rem, 3.5vw, 3.5rem) clamp(2.2rem, 3vw, 3rem) 150px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
@@ -781,6 +791,10 @@ onUnmounted(() => {
 
 .card-dot.blue {
     background-color: #3b82f6;
+}
+
+.card-dot.pink {
+    background-color: #ec4899;
 }
 
 .card-dot.orange {
@@ -1302,20 +1316,24 @@ onUnmounted(() => {
 /* Education Stack */
 .education-stack {
     position: relative;
-    height: 250vh;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
 }
 
 .education-card {
     position: sticky;
-    width: 80vw;
-    height: 70vh;
-    margin: 0 auto 16vh auto;
-    /* Less space = more body coverage */
-    background: #fbfbfb;
+    width: min(86vw, 1100px);
+    min-height: 420px;
+    height: clamp(420px, 58vh, 560px);
+    margin: 0 auto;
+    background: #141414;
     background-size: cover;
+    background-position: center;
     border-radius: 1.5rem;
     padding: 3rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
     color: #fff;
 }
 

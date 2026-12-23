@@ -53,8 +53,8 @@
                             </span>
                         </div>
                         <div class="header-right">
-                            <span class="period" v-if="!isMobile">{{ job.startDate }} — {{ job.endDate }}</span>
-                            <span class="location-tag" v-if="job.location && !isMobile">{{ job.location }} &bull; Enterprise Advisory</span>
+                            <span class="period">{{ job.startDate }} — {{ job.endDate }}</span>
+                            <span class="location-tag" v-if="job.location">{{ job.location }} &bull; {{ job.company.toLowerCase().includes('accenture') ? 'Enterprise Advisory' : 'Data & Cloud Engineering' }}</span>
                         </div>
 
                         <!-- Scrollytelling Progress Bar for this Company -->
@@ -155,6 +155,16 @@
 
 <script setup lang="ts">
 const { resume } = useResume();
+
+useHead({
+    title: 'Experience | Pushkar Patil',
+    meta: [
+        {
+            name: 'description',
+            content: 'Enterprise technology strategy, FinOps, cloud architecture, and data engineering experience at Accenture Strategy and Deloitte USI.'
+        }
+    ]
+});
 const isMobile = ref(false);
 
 const activeCompanyIndex = ref(0);
@@ -202,7 +212,7 @@ function getCategoryMeta(company: string, categoryName: string): CategoryMetadat
         if (cat.includes('gen ai') || cat.includes('innovation')) {
             return {
                 heroMetric: 'GenAI Copilot PoC · 80% Faster QA',
-                techTags: ['Copilot AI', 'Azure OpenAI', 'Data Quality Testing', 'Python']
+                techTags: ['Copilot PoC', 'Data Quality Testing', 'Python']
             };
         }
         if (cat.includes('data ops') || cat.includes('operations')) {
@@ -216,13 +226,13 @@ function getCategoryMeta(company: string, categoryName: string): CategoryMetadat
     if (comp.includes('deloitte')) {
         if (cat.includes('data engineering')) {
             return {
-                heroMetric: '$20M Preserved · 66% Faster ETL',
+                heroMetric: '$20M Client Savings · 66% Faster ETL',
                 techTags: ['AWS Redshift', 'S3 Lakehouse', 'Pharmacovigilance']
             };
         }
         if (cat.includes('cloud')) {
             return {
-                heroMetric: '50% Infra Cost Cut · 3x Throughput',
+                heroMetric: '50% Infra Cost Cut · 3x Revenue Impact',
                 techTags: ['AWS Glue', 'Lakehouse', 'EC2 Microservices']
             };
         }
@@ -362,7 +372,7 @@ onUnmounted(() => {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: nonebox;
+    max-width: none;
     margin: 0;
     padding: 0;
 }

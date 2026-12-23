@@ -13,6 +13,13 @@
                         </p>
                     </div>
 
+                    <!-- Direct Email & Phone -->
+                    <div class="info-group">
+                        <h2 class="info-heading">Direct</h2>
+                        <a :href="mailtoUrl" class="info-link">{{ email }}</a>
+                        <a :href="`tel:${rawPhone}`" class="info-link">{{ formattedPhone }}</a>
+                    </div>
+
                     <!-- Social Links -->
                     <div class="info-group">
                         <a 
@@ -83,6 +90,14 @@ const { resume } = useResume()
 
 // Extract contact & location information
 const email = computed(() => resume.value?.basics?.email || 'patilpushkarp@gmail.com')
+const rawPhone = computed(() => resume.value?.basics?.phone || '+917506606405')
+const formattedPhone = computed(() => {
+    const p = rawPhone.value.trim()
+    if (p.startsWith('+91') && p.length === 13) {
+        return `+91 ${p.slice(3, 8)} ${p.slice(8)}`
+    }
+    return p
+})
 
 const locationLine1 = computed(() => {
     const loc = resume.value?.basics?.location
@@ -108,8 +123,8 @@ const socialProfiles = computed(() => {
     ]
 })
 
-// Mailto URL matching the exact behavior & subject in the reference image
-const emailSubject = 'Thanks for getting in touch!'
+// Mailto URL with clear inquiry subject
+const emailSubject = 'Role / Advisory Inquiry — Pushkar Patil'
 const mailtoUrl = computed(() => {
     return `mailto:${email.value}?subject=${encodeURIComponent(emailSubject)}`
 })

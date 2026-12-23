@@ -17,7 +17,7 @@
         <!-- Header Badge Row matching other pages -->
         <div class="header-badge-row blur-load delay-200">
           <span class="pill-badge">Projects &amp; Systems</span>
-          <span class="projects-metrics-tag">6 Production &amp; Research Initiatives &bull; FinOps, Geospatial &amp;
+          <span class="projects-metrics-tag">5 Production &amp; Research Initiatives &bull; FinOps, Geospatial &amp;
             Quant</span>
         </div>
 
@@ -30,7 +30,7 @@
         <!-- Capability Pillars Row -->
         <div class="hero-stats-row blur-load delay-400">
           <div class="stat-item">
-            <span class="stat-number gradient-text">06</span>
+            <span class="stat-number gradient-text">05</span>
             <span class="stat-label">Featured Works</span>
           </div>
           <div class="stat-divider" aria-hidden="true"></div>
@@ -343,7 +343,7 @@ interface SpecItem {
 
 const specsDictionary: Record<string, SpecItem[]> = {
   'tvi': [
-    { label: 'Core Topology', value: 'Neo4j / Cytoscape Graph' },
+    { label: 'Core Topology', value: 'Relational Knowledge Graph' },
     { label: 'Engine Architecture', value: 'Local-First DuckDB' },
     { label: 'Domain Realization', value: 'Unit Economics & TBM' }
   ],
@@ -361,11 +361,6 @@ const specsDictionary: Record<string, SpecItem[]> = {
     { label: 'Benchmark Coverage', value: '18 Macro Equity Indices' },
     { label: 'Visualization Engine', value: 'High-FPS Apache ECharts' },
     { label: 'Crisis Stress Lab', value: '2008 GFC & 2020 Shocks' }
-  ],
-  'agada': [
-    { label: 'Classification', value: 'Automated NOVA Ultra-Processing' },
-    { label: 'Screening Protocols', value: 'Gut Barrier & Endocrine Toxins' },
-    { label: 'Nutritional Focus', value: 'Unadulterated Whole Foods' }
   ],
   'vedanam': [
     { label: 'Curation Domain', value: 'Sacred Temple Geometry' },
@@ -388,7 +383,6 @@ const getOverlayTitle = (project: Project): string => {
   if (project.id === 'iti-h') return 'Satellite Telemetry.'
   if (project.id === 'madaatih') return 'Digital Garden.'
   if (project.id === 'index-study') return 'Macro Indices.'
-  if (project.id === 'agada') return 'Nutritional Purity.'
   if (project.id === 'vedanam') return 'Sacred Sanctums.'
   return project.shortName || project.name
 }
@@ -538,11 +532,32 @@ const onWindowScroll = () => {
   }
 }
 
-// Safety guard to ensure container scrollLeft does not shift natively
+// Safety guard to ensure desktop container scrollLeft does not shift natively; sync index on mobile/tablet
 const onTrackScroll = () => {
-  if (trackContainerRef.value && trackContainerRef.value.scrollLeft !== 0) {
-    trackContainerRef.value.scrollLeft = 0
+  if (!trackContainerRef.value) return
+  if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+    if (trackContainerRef.value.scrollLeft !== 0) {
+      trackContainerRef.value.scrollLeft = 0
+    }
+    return
   }
+
+  const container = trackContainerRef.value
+  const center = container.scrollLeft + container.clientWidth * 0.5
+  let closestIdx = 0
+  let closestDist = Infinity
+  cardRefs.value.forEach((cardEl, idx) => {
+    if (!cardEl) return
+    const cardCenter = cardEl.offsetLeft + cardEl.offsetWidth * 0.5
+    const dist = Math.abs(cardCenter - center)
+    if (dist < closestDist) {
+      closestDist = dist
+      closestIdx = idx
+    }
+  })
+  currentCardIndex.value = closestIdx
+  const maxNative = container.scrollWidth - container.clientWidth
+  scrollProgress.value = maxNative > 0 ? Math.min(1, Math.max(0, container.scrollLeft / maxNative)) : 0
 }
 
 // Mouse Drag-to-Scroll support
@@ -617,6 +632,16 @@ const goToCard = (index: number) => {
   const cardEl = cardRefs.value[index]
   if (!cardEl || !trackRef.value) return
 
+  if (typeof window !== 'undefined' && window.innerWidth < 1024 && trackContainerRef.value) {
+    cardEl.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest'
+    })
+    currentCardIndex.value = index
+    return
+  }
+
   const cardOffsetLeft = cardEl.offsetLeft
   const windowWidth = window.innerWidth
   const cardWidth = cardEl.offsetWidth
@@ -636,8 +661,21 @@ const scrollToShowcase = () => {
   })
 }
 
+const onModalKeyDown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && isModalOpen.value) {
+    isModalOpen.value = false
+  }
+}
+
+watch(isModalOpen, (open) => {
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+})
+
 // Lifecycle Hooks
 onMounted(() => {
+  window.addEventListener('keydown', onModalKeyDown)
   // Clear any query parameter from Vue Router state
   if (route.query.mock) {
     const query = { ...route.query }
@@ -678,10 +716,14 @@ onMounted(() => {
 
 onUnmounted(() => {
   if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', onModalKeyDown)
     window.removeEventListener('scroll', onWindowScroll)
     window.removeEventListener('resize', recalculateDimensions)
     window.removeEventListener('mousemove', onTrackMouseMove)
     window.removeEventListener('mouseup', onTrackMouseUp)
+  }
+  if (typeof document !== 'undefined') {
+    document.body.style.overflow = ''
   }
   if (rafId) cancelAnimationFrame(rafId)
   if (resizeObserver) resizeObserver.disconnect()
@@ -692,7 +734,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Horizontal scrollytelling showcase featuring 6 production-grade analytical engines, enterprise FinOps architectures, and geospatial AI platforms.'
+      content: 'Horizontal scrollytelling showcase featuring 5 production-grade analytical engines, enterprise FinOps architectures, and geospatial AI platforms.'
     }
   ]
 })
@@ -711,13 +753,19 @@ useHead({
 }
 
 .projects-hero-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
   padding-top: calc(var(--nav-height, 64px) + 2rem);
   padding-bottom: 4rem;
   background: #ffffff;
   border-bottom: 1px solid #f3f4f6;
+  box-sizing: border-box;
 }
 
 .hero-container {
+  width: 100%;
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -1247,10 +1295,10 @@ useHead({
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #d1d5db;
-  font-size: 0.68rem;
+  color: #e4e4e7;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 /* Center Large Watermark Heading: counter-parallax drift & focal reveal */
@@ -1384,12 +1432,12 @@ useHead({
 }
 
 .capsule-desc {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   line-height: 1.6;
   color: #d1d5db;
   margin-bottom: 0.85rem;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -1409,11 +1457,11 @@ useHead({
 }
 
 .c-tag {
-  font-size: 0.68rem;
-  padding: 0.18rem 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1973,11 +2021,11 @@ useHead({
 }
 
 .modal-tag {
-  font-size: 0.68rem;
-  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.55rem;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.08);
-  color: #d1d5db;
+  color: #e4e4e7;
 }
 
 .modal-card-links {
@@ -2037,12 +2085,15 @@ useHead({
     width: 100%;
     overflow-x: auto !important;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 2rem;
   }
 
   .projects-track {
     transform: none !important;
+    width: max-content;
+    display: flex;
     padding-left: 1.5rem;
     padding-right: 1.5rem;
     gap: 1.5rem;
@@ -2051,17 +2102,18 @@ useHead({
   .showcase-intro-card {
     width: calc(100vw - 3rem);
     height: auto;
-    padding: 2rem 0;
+    padding: 2rem 1.25rem;
     background: transparent;
     border: none;
     box-shadow: none;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
   }
 
   .card-overlay {
     width: calc(100vw - 3rem);
+    max-width: 640px;
     height: 520px;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
@@ -2096,9 +2148,12 @@ useHead({
   }
 
   .showcase-floating-hud {
-    position: fixed;
-    bottom: 1.5rem;
-    width: calc(100% - 3rem);
+    position: sticky;
+    bottom: 1rem;
+    margin: 1rem auto 0;
+    left: auto;
+    transform: none;
+    width: calc(100% - 2rem);
     max-width: 440px;
     justify-content: space-between;
   }
@@ -2109,6 +2164,23 @@ useHead({
 }
 
 @media (max-width: 640px) {
+  .overview-modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .overview-modal-sheet {
+    padding: 1.5rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .modal-heading {
+    font-size: 1.35rem;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
   .title-large {
     font-size: 2.2rem;
   }

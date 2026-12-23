@@ -44,7 +44,7 @@
                                 class="social-link-mark"
                                 aria-label="LinkedIn"
                             >
-                                in
+                                LinkedIn
                             </a>
                             <a 
                                 v-if="githubUrl" 
@@ -54,8 +54,18 @@
                                 class="social-link-mark"
                                 aria-label="GitHub"
                             >
-                                gh
+                                GitHub
                             </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="contact-group contact-links story-step story-slide-up">
+                        <span class="contact-label">LINKS</span>
+                        <div class="social-links-row">
+                            <NuxtLink to="/resume" class="social-link-sub">Resume</NuxtLink>
+                            <NuxtLink to="/privacy" class="social-link-sub">Privacy</NuxtLink>
+                            <NuxtLink to="/terms" class="social-link-sub">Terms</NuxtLink>
                         </div>
                     </div>
                 </div>
@@ -94,7 +104,8 @@ const footerStepSelectors = [
     '.footer-line-2',
     '.contact-email',
     '.contact-phone',
-    '.contact-social'
+    '.contact-social',
+    '.contact-links'
 ];
 
 let footerTimeouts: ReturnType<typeof setTimeout>[] = [];
@@ -120,7 +131,7 @@ function playFooterStory() {
     if (!footerEl) return;
 
     // Choreographed sequence with generous, distinct gaps
-    const delays = [300, 950, 1600, 2200, 2800];
+    const delays = [300, 950, 1600, 2200, 2800, 3200];
     footerStepSelectors.forEach((sel, idx) => {
         const el = footerEl.querySelector<HTMLElement>(sel);
         if (!el) return;
@@ -269,15 +280,32 @@ onUnmounted(() => {
 
 .social-link-mark {
     font-family: var(--font-sans);
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 600;
     color: #ffffff;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    letter-spacing: -0.02em;
+    min-height: 44px;
+    letter-spacing: -0.01em;
     transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.social-link-sub {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.25s ease;
+}
+
+.social-link-sub:hover {
+    color: #ffffff;
 }
 
 .social-link-mark:hover {

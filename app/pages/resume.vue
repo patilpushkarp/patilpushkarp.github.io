@@ -100,8 +100,8 @@
                                 <h3 class="section-title">PROJECTS</h3>
                                 <div class="projects-list">
                                     <div v-for="(project, pIdx) in displayProjects" :key="pIdx" class="project-entry">
-                                        <span class="project-name">{{ project.name }}:</span>
-                                        <span class="project-desc"> {{ project.description }}</span>
+                                        <span class="project-name">{{ project.name }}:{{ '\u00A0' }}</span>
+                                        <span class="project-desc">{{ project.description }}</span>
                                         <a v-if="project.url" :href="project.url" target="_blank" rel="noopener noreferrer" class="project-link">
                                             [{{ project.linkText }}]
                                         </a>
@@ -209,14 +209,14 @@
 
             <!-- RIGHT SIDE DOCK -->
             <aside class="resume-side-nav side-nav-right" aria-label="Resume Actions">
-                <button @click="downloadAsPdf" class="side-btn primary-btn" title="Save this 1-page resume as PDF">
+                <a :href="resumePdfLink" download="Pushkar_Patil_Resume.pdf" class="side-btn primary-btn" title="Download PDF resume">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>
                         <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
-                    <span>Download 1-Page PDF</span>
-                </button>
+                    <span>Download PDF</span>
+                </a>
 
                 <button @click="showPhoto = !showPhoto" class="side-btn secondary-btn" :title="showPhoto ? 'Hide photo' : 'Show photo'">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -227,15 +227,15 @@
                     <span>{{ showPhoto ? 'Hide Photo' : 'Show Photo' }}</span>
                 </button>
 
-                <a :href="resumePdfLink" download="Pushkar_Patil_Resume.pdf" class="side-btn secondary-btn" title="Download static PDF file">
+                <button @click="downloadAsPdf" class="side-btn secondary-btn" title="Print or save this 1-page view as PDF">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                         <polyline points="14 2 14 8 20 8"></polyline>
                         <line x1="12" y1="18" x2="12" y2="12"></line>
                         <polyline points="9 15 12 18 15 15"></polyline>
                     </svg>
-                    <span>Static PDF</span>
-                </a>
+                    <span>Print / Save PDF</span>
+                </button>
             </aside>
 
         </div>
@@ -259,23 +259,23 @@
                 <span>Photo</span>
             </button>
 
-            <a :href="resumePdfLink" download="Pushkar_Patil_Resume.pdf" class="mobile-action-btn" title="Static PDF">
+            <button @click="downloadAsPdf" class="mobile-action-btn" title="Print or save as PDF">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
                     <line x1="12" y1="18" x2="12" y2="12"></line>
                 </svg>
-                <span>Static</span>
-            </a>
+                <span>Print</span>
+            </button>
 
-            <button @click="downloadAsPdf" class="mobile-action-btn primary" title="Download 1-Page PDF">
+            <a :href="resumePdfLink" download="Pushkar_Patil_Resume.pdf" class="mobile-action-btn primary" title="Download PDF">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
                 <span>Download PDF</span>
-            </button>
+            </a>
         </nav>
     </div>
 </template>
@@ -284,6 +284,16 @@
 import { ref, computed } from 'vue';
 
 const { resume } = useResume();
+
+useHead({
+    title: 'Resume | Pushkar Patil',
+    meta: [
+        {
+            name: 'description',
+            content: 'One-page printable resume and downloadable PDF for Pushkar Patil, Technology Strategy Consultant.'
+        }
+    ]
+});
 const resumePdfLink = '/Pushkar_Patil_resume.pdf';
 const showPhoto = ref(true);
 
@@ -333,11 +343,8 @@ const locationDisplay = computed(() => {
     return [loc.city, loc.region, loc.country].filter(Boolean).join(', ');
 });
 
-// Primary website / LinkedIn profile
-const websiteUrl = computed(() => {
-    const linkedin = resume.value?.basics?.profiles?.find(p => p.network.toLowerCase() === 'linkedin');
-    return linkedin?.url || 'https://patilpushkarp.github.io';
-});
+// Primary website URL
+const websiteUrl = computed(() => 'https://patilpushkarp.github.io');
 
 const websiteDisplay = computed(() => {
     const url = websiteUrl.value;
@@ -374,7 +381,7 @@ const formattedWork = computed(() => {
         'Deloitte USI': [
             'Mined and wrangled massive medical insurance datasets on AWS for Value-Based Contracts, resulting in $20M in client savings.',
             'Created ETL pipelines and reusable Python library for Pharmacovigilance documents, reducing processing time by 66%.',
-            'Architected Data Science software solution that reduced cloud infrastructure costs by 50% and tripled platform throughput.',
+            'Architected Data Science software solution that reduced cloud infrastructure costs by 50% and improved revenue by 3x.',
             'Engineered dedicated microservices for Exploratory Data Analysis (EDA) and automated test reporting, cutting cycles by 75%.'
         ]
     };
@@ -863,7 +870,7 @@ const formattedEducation = computed(() => {
     color: #111111;
     font-weight: 600;
     font-size: 0.72rem;
-    margin-left: 0.25rem;
+    margin-left: 0.35em;
     text-decoration: underline;
     opacity: 0.85;
     transition: opacity 0.15s ease;
@@ -1007,21 +1014,24 @@ const formattedEducation = computed(() => {
     }
 
     .mobile-actions-bar {
-        position: fixed;
-        bottom: 1.25rem;
-        left: 50%;
-        transform: translateX(-50%);
+        position: sticky;
+        bottom: 1rem;
+        margin: 1.5rem auto 0;
         z-index: 50;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        background: rgba(18, 18, 20, 0.88);
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        background: rgba(18, 18, 20, 0.92);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         padding: 0.45rem 0.65rem;
         border-radius: 9999px;
         border: 1px solid rgba(255, 255, 255, 0.18);
         box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+        width: fit-content;
+        max-width: calc(100% - 1rem);
     }
 
     .mobile-action-btn {

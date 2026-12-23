@@ -1,12 +1,11 @@
 /* Global CSS Variables & Reset */
 :root {
-  /* Color Palette - Dark Premium */
+  /* Color Palette - Monochrome + Blue-Pink Gradient */
   --bg-primary: #ffffff;
   --bg-secondary: #121212;
-  --text-primary: #ffffff;
-  --text-secondary: #a3a3a3;
+  --text-primary: #0a0a0a;
+  --text-secondary: #52525b;
   --accent-color: #3b82f6;
-  /* Subtle blue accent, can be changed */
   --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #ec4899 100%);
   --glass-bg: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -224,6 +223,7 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .blur-load,
   .story-fade-blur,
   .story-slide-blur,
   .story-slide-up {
@@ -236,7 +236,7 @@ a:hover {
 
 /* =========================================
    FULL-SCREEN SECTION PRESENTATION
-   Screen changes from section to section on scroll (no smooth scroll)
+   Smooth scroll enabled for anchor/section transitions
    ========================================= */
 
 html {

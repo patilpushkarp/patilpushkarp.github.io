@@ -25,7 +25,7 @@
 
                     <p class="hero-subtitle">
                         {{ resume?.basics?.label }} based in {{ resume?.basics?.location?.city }}. <br>
-                        Welcome to my digital garden.
+                        Managing ~$100M/mo IT spend, cloud FinOps &amp; data systems.
                     </p>
 
                     <div class="cta-group">
@@ -287,6 +287,16 @@
 <script setup lang="ts">
 const { resume } = useResume();
 
+useHead({
+    title: 'Pushkar Patil — Technology Strategy Consultant',
+    meta: [
+        {
+            name: 'description',
+            content: 'Technology Strategy Consultant in Pune, India. Managing ~$100M monthly IT spend, cloud optimization, FinOps, and custom software systems.'
+        }
+    ]
+});
+
 interface TitleWord {
     text: string;
     isHighlight?: boolean;
@@ -460,8 +470,13 @@ onMounted(() => {
     }
     wordDelays.value = times;
 
-    // Wheel listener: 1 scroll gesture changes exactly 1 section, absorbing all trackpad inertia
+    function isOverlayOpen() {
+        return !!document.querySelector('.menu-overlay.is-open');
+    }
+
+    // Wheel listener: 1 scroll gesture changes exactly 1 section on desktop, absorbing inertia
     function onWheel(e: WheelEvent) {
+        if (window.innerWidth <= 860 || isOverlayOpen()) return;
         e.preventDefault(); // Stop native free-scrolling
 
         const now = Date.now();
@@ -502,6 +517,7 @@ onMounted(() => {
     }
 
     function onTouchEnd(e: TouchEvent) {
+        if (window.innerWidth <= 860 || isOverlayOpen()) return;
         if (e.changedTouches.length === 0) return;
         const now = Date.now();
         if (now - lastTransitionTime < COOLDOWN_MS) return;
@@ -526,8 +542,9 @@ onMounted(() => {
 
     // Keyboard navigation (ArrowDown, ArrowUp, PageDown, PageUp, Space)
     function onKeyDown(e: KeyboardEvent) {
+        if (window.innerWidth <= 860 || isOverlayOpen()) return;
         const targetTag = (e.target as HTMLElement)?.tagName?.toLowerCase();
-        if (targetTag === 'input' || targetTag === 'textarea') return;
+        if (targetTag === 'input' || targetTag === 'textarea' || targetTag === 'button' || targetTag === 'a') return;
 
         const now = Date.now();
         if (now - lastTransitionTime < COOLDOWN_MS) return;
@@ -876,7 +893,8 @@ onUnmounted(() => {
 .pill-badge {
     display: inline-block;
     padding: 0.4rem 1.1rem;
-    background: #F3EFE0;
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
     border-radius: 100px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -1706,27 +1724,42 @@ onUnmounted(() => {
 }
 
 @media (max-width: 768px) {
+    .hero-section {
+        padding-top: calc(var(--nav-height, 64px) + 1rem);
+        padding-bottom: 2.5rem;
+        min-height: 100dvh;
+    }
+
     .hero-container {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
+        gap: 1.5rem;
     }
 
     .hero-image {
         order: -1;
-        max-width: 320px;
+        max-width: 210px;
         margin: 0 auto;
     }
 
     .hero-content {
         text-align: center;
+        padding: 0;
+    }
+
+    .hero-subtitle {
+        font-size: 1.05rem;
+        margin: 0 auto 1.75rem;
     }
 
     .cta-group {
         justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
     }
 
     .hero-title {
-        font-size: clamp(2.5rem, 8vw, 3.8rem);
+        font-size: clamp(2.15rem, 8.5vw, 3.2rem);
+        margin-bottom: 1.25rem;
     }
 
     .about-statement-section {

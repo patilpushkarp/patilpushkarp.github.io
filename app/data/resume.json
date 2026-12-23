@@ -17,7 +17,7 @@
                 "url": "https://www.linkedin.com/in/patilpushkarp/"
             },
             {
-                "network": "Github",
+                "network": "GitHub",
                 "username": "patilpushkarp",
                 "url": "https://github.com/patilpushkarp"
             }
@@ -122,7 +122,7 @@
             "description": "Architected a high-throughput, local-first analytical engine that unifies Technology Business Management (TBM) and multi-cloud FinOps through relational Knowledge Graphs. Models complex enterprise dependency graphs across cloud infrastructure, application topologies, shared service pools, and business capabilities—transforming retroactive cost accounting into real-time, relationship-aware unit economics and strategic capital allocation.",
             "url": "https://github.com/patilpushkarp/technology-value-intelligence",
             "githubUrl": "https://github.com/patilpushkarp/technology-value-intelligence",
-            "image": "/projects/tvi.jpg",
+            "image": "/projects/tvi.svg",
             "bannerTag": "KNOWLEDGE GRAPH // TBM & FINOPS",
             "featured": true,
             "startDate": "2024-08",
@@ -162,7 +162,7 @@
             "description": "A bespoke digital garden and editorial publishing platform designed for long-form essays, systemic scribbles, and architectural philosophy. Built with Nuxt 3, Supabase, and custom typography, the architecture features pure distraction-free reading modes, typographic baseline rhythms, relational concept tag graphs, and instant serverless full-text indexing, providing a contemplative sanctuary for unfiltered systemic thought.",
             "url": "https://www.madaatih.com",
             "liveUrl": "https://www.madaatih.com",
-            "image": "/projects/madaatih.svg",
+            "image": "/projects/madaatih.jpg",
             "bannerTag": "EDITORIAL ESSAYS // DIGITAL GARDEN",
             "featured": true,
             "startDate": "2023-11",
@@ -171,6 +171,26 @@
                 "Nuxt 3 & Edge Data Architecture",
                 "Distraction-Free Typographic Engine",
                 "Bi-directional Knowledge Linking"
+            ]
+        },
+        {
+            "id": "vedanam",
+            "name": "Vedanam",
+            "shortName": "vedanam.xyz",
+            "tagline": "Sacred Architectural Heritage & Curated Classical Sanctuaries",
+            "category": "Luxury Travel & Cultural Curation",
+            "description": "An editorial cultural preservation and heritage exploration platform celebrating India's timeless architectural sacred geometry, ancient stone sanctums, remote Himalayan monasteries, and royal palaces. Features immersive storytelling, geospatial proximity mapping, seasonal pilgrimage route planning, and interactive showcases of endangered classical craft traditions.",
+            "url": "https://vedanam.xyz",
+            "liveUrl": "https://vedanam.xyz",
+            "image": "/projects/vedanam.jpg",
+            "bannerTag": "SACRED ARCHITECTURE // LUXURY RETREATS",
+            "featured": true,
+            "startDate": "2024-06",
+            "endDate": "Present",
+            "highlights": [
+                "Sacred Sanctum & Palace Collections",
+                "Geospatial Proximity & Route Maps",
+                "Endangered Artisanal Guilds"
             ]
         },
         {
@@ -183,7 +203,7 @@
             "url": "https://github.com/patilpushkarp/index-study",
             "githubUrl": "https://github.com/patilpushkarp/index-study",
             "liveUrl": "https://patilpushkarp.github.io/index-study/",
-            "image": "/projects/index-study.svg",
+            "image": "/projects/index-study.jpg",
             "bannerTag": "QUANTITATIVE ANALYTICS // APACHE ECHARTS",
             "featured": true,
             "startDate": "2024-01",
@@ -192,46 +212,6 @@
                 "18 Global Equity Benchmarks",
                 "Dynamic Correlation Surfaces",
                 "Historical Macro Stress Lab"
-            ]
-        },
-        {
-            "id": "agada",
-            "name": "Agada Health",
-            "shortName": "agada.fit",
-            "tagline": "Clinical Nutritional Toxicology & Metabolic Processing Classification",
-            "category": "HealthTech & Clinical Toxicology",
-            "description": "Created a preventive healthtech and food toxicology platform that deconstructs commercial packaged goods to uncover industrial emulsifiers, hidden micro-contaminants, and endocrine-disrupting additives. Evaluates food products through automated NOVA ultra-processing classification, glycemic impact indexing, and gut-barrier toxicity markers to guide consumers toward unadulterated whole-food alternatives.",
-            "url": "https://www.agada.fit",
-            "liveUrl": "https://www.agada.fit",
-            "image": "/projects/agada.svg",
-            "bannerTag": "CLINICAL TOXICOLOGY // NOVA SCORING",
-            "featured": true,
-            "startDate": "2024-05",
-            "endDate": "Present",
-            "highlights": [
-                "Automated NOVA Processing Index",
-                "Toxicology & Preservative Screening",
-                "Metabolic & Gut-Barrier Scoring"
-            ]
-        },
-        {
-            "id": "vedanam",
-            "name": "Vedanam",
-            "shortName": "vedanam.xyz",
-            "tagline": "Sacred Architectural Heritage & Curated Classical Sanctuaries",
-            "category": "Luxury Travel & Cultural Curation",
-            "description": "An editorial cultural preservation and heritage exploration platform celebrating India's timeless architectural sacred geometry, ancient stone sanctums, remote Himalayan monasteries, and royal palaces. Features immersive storytelling, geospatial proximity mapping, seasonal pilgrimage route planning, and interactive showcases of endangered classical craft traditions.",
-            "url": "https://www.vedanam.xyz",
-            "liveUrl": "https://www.vedanam.xyz",
-            "image": "/projects/vedanam.jpg",
-            "bannerTag": "SACRED ARCHITECTURE // LUXURY RETREATS",
-            "featured": true,
-            "startDate": "2024-06",
-            "endDate": "Present",
-            "highlights": [
-                "Sacred Sanctum & Palace Collections",
-                "Geospatial Proximity & Route Maps",
-                "Endangered Artisanal Guilds"
             ]
         }
     ],
@@ -245,7 +225,7 @@
         },
         {
             "institution": "VJTI, Mumbai",
-            "area": "B.Tech (Eletronics Engineering)",
+            "area": "B.Tech (Electronics Engineering)",
             "score": "7.88/10",
             "startDate": "2014-07",
             "endDate": "2018-06"

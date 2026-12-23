@@ -129,6 +129,7 @@ onMounted(() => {
         :class="{ 
             'theme-dark': isDark || isMenuOpen, 
             'theme-light': !isDark && !isMenuOpen,
+            'is-scrolled': !isAtTop && !isMenuOpen,
             'menu-open': isMenuOpen
         }"
     >
@@ -216,7 +217,7 @@ onMounted(() => {
                             :href="'tel:' + (resume?.basics?.phone || '+917506606405')" 
                             class="info-link phone-accent"
                         >
-                            {{ resume?.basics?.phone || '+91 75066 06405' }}
+                            +91 75066 06405
                         </a>
                     </div>
 
@@ -245,7 +246,7 @@ onMounted(() => {
                         rel="noopener noreferrer" 
                         class="social-item"
                     >
-                        linkedin
+                        LinkedIn
                     </a>
                     <a 
                         href="https://github.com/patilpushkarp" 
@@ -253,7 +254,7 @@ onMounted(() => {
                         rel="noopener noreferrer" 
                         class="social-item"
                     >
-                        github
+                        GitHub
                     </a>
                 </div>
                 <div class="menu-legal">
@@ -296,6 +297,22 @@ onMounted(() => {
 /* =========================================
    THEME STYLES (DARK / LIGHT / OPEN)
    ========================================= */
+.navbar.is-scrolled.theme-dark {
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar.is-scrolled.theme-light {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
 .navbar.theme-dark .logo {
     color: #ffffff;
 }
@@ -597,11 +614,21 @@ onMounted(() => {
     width: fit-content;
 }
 
-/* Gold/Warm accent matching the provided design */
+/* Monochrome + subtle blue-pink accent hover */
 .email-accent,
 .phone-accent,
 .resume-accent {
-    color: #c5a880;
+    color: #e4e4e7;
+}
+
+.email-accent:hover,
+.phone-accent:hover,
+.resume-accent:hover {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .resume-sublink {

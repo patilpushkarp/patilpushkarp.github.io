@@ -187,7 +187,7 @@
                         </p>
                         <ul class="custom-bullet-list">
                             <li><strong>No Behavioral Ad Cookies:</strong> There are no third-party ad networks (e.g., Google AdSense, Meta Pixel) installed on this site.</li>
-                            <li><strong>Session & Functional Preferences:</strong> Browser local storage may be utilized solely for transient interface states (such as active light/dark theme preference or animation status) so your viewing experience remains seamless.</li>
+                            <li><strong>No Client-Side Tracking Storage:</strong> This site does not store personal profiles or behavioral tracking data in <code>localStorage</code> or <code>sessionStorage</code>.</li>
                         </ul>
                     </section>
 
@@ -586,7 +586,7 @@ useHead({
 }
 
 .toc-link.active .toc-num {
-    color: #c5a880;
+    color: #3b82f6;
     font-weight: 700;
 }
 
@@ -665,7 +665,7 @@ useHead({
     font-size: 0.95rem;
     font-weight: 700;
     font-family: monospace;
-    color: #c5a880;
+    color: #3b82f6;
     letter-spacing: 0.05em;
 }
 
@@ -697,8 +697,8 @@ useHead({
     margin-top: 0.75rem;
     padding: 1.5rem 1.75rem;
     border-radius: 1rem;
-    background: #fbf9f6;
-    border-left: 3px solid #c5a880;
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
@@ -709,7 +709,7 @@ useHead({
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #c5a880;
+    color: #18181b;
 }
 
 .callout-text {
@@ -772,7 +772,7 @@ useHead({
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #c5a880;
+    background: var(--accent-gradient);
 }
 
 /* Identity Card */
@@ -826,7 +826,7 @@ useHead({
 }
 
 .contact-pill-btn:hover {
-    background: #c5a880;
+    background: var(--accent-gradient);
     color: #ffffff;
     transform: translateY(-2px);
 }

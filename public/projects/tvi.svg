@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <!-- Deep obsidian studio backdrop -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070d"/>
+      <stop offset="50%" stop-color="#0a0e18"/>
+      <stop offset="100%" stop-color="#0c0814"/>
+    </linearGradient>
+
+    <!-- Subtle atmospheric glows (blue left-top, magenta right-mid) -->
+    <radialGradient id="blueAura" cx="28%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkAura" cx="76%" cy="42%" r="46%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#9333ea" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Signature edge gradient -->
+    <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <linearGradient id="edgeSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Glass plane fills -->
+    <linearGradient id="planeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="planeMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- Vignette for clean frosted card overlay -->
+    <linearGradient id="bottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05070d" stop-opacity="0.45"/>
+      <stop offset="28%" stop-color="#05070d" stop-opacity="0"/>
+      <stop offset="62%" stop-color="#05070d" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#05070d" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <!-- Node glow filter -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="11" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle background architectural grid -->
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Layers -->
+  <rect width="1440" height="900" fill="url(#bgGrad)"/>
+  <rect width="1440" height="900" fill="url(#grid)"/>
+  <rect width="1440" height="900" fill="url(#blueAura)"/>
+  <rect width="1440" height="900" fill="url(#pinkAura)"/>
+
+  <!-- Subtle Radial Orbital Rings behind graph -->
+  <g transform="translate(760, 390)" fill="none" stroke="rgba(255,255,255,0.045)">
+    <ellipse rx="520" ry="220" stroke-width="1"/>
+    <ellipse rx="390" ry="165" stroke-dasharray="4 10" stroke-width="1"/>
+    <ellipse rx="250" ry="105" stroke-width="1"/>
+  </g>
+
+  <!-- Isometric Architectural Layer 3 (Bottom: Cloud & Infrastructure Pool) -->
+  <g opacity="0.72">
+    <polygon points="720,645 1190,485 720,355 250,485" fill="url(#planeMid)" stroke="rgba(96,165,250,0.22)" stroke-width="1.2"/>
+    <line x1="485" y1="420" x2="955" y2="565" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <line x1="485" y1="565" x2="955" y2="420" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  </g>
+
+  <!-- Isometric Architectural Layer 2 (Middle: Shared Services & App Topology) -->
+  <g opacity="0.86">
+    <polygon points="720,520 1160,370 720,248 280,370" fill="url(#planeTop)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+    <line x1="500" y1="309" x2="940" y2="445" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+    <line x1="500" y1="445" x2="940" y2="309" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+  </g>
+
+  <!-- Isometric Architectural Layer 1 (Top: Value Realization & Business Capabilities) -->
+  <g opacity="0.95">
+    <polygon points="720,390 1110,256 720,148 330,256" fill="url(#planeTop)" stroke="url(#edgeGrad)" stroke-opacity="0.45" stroke-width="1.2"/>
+  </g>
+
+  <!-- Cross-Layer Knowledge Graph Edges (Attribution Paths) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Background subtle mesh -->
+    <path d="M 380 480 L 490 365 L 570 250" stroke="url(#edgeSoft)" stroke-width="1.2"/>
+    <path d="M 520 535 L 620 400 L 720 230" stroke="url(#edgeSoft)" stroke-width="1.4"/>
+    <path d="M 920 520 L 820 405 L 720 230" stroke="url(#edgeSoft)" stroke-width="1.4"/>
+    <path d="M 1060 475 L 945 360 L 860 255" stroke="url(#edgeSoft)" stroke-width="1.2"/>
+    <path d="M 620 570 L 720 435 L 885 290" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <path d="M 810 565 L 720 435 L 555 290" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+    <!-- Horizontal intra-layer edges -->
+    <line x1="490" y1="365" x2="620" y2="400" stroke="rgba(96,165,250,0.4)" stroke-width="1.3"/>
+    <line x1="620" y1="400" x2="720" y2="435" stroke="url(#edgeGrad)" stroke-width="1.8"/>
+    <line x1="720" y1="435" x2="820" y2="405" stroke="url(#edgeGrad)" stroke-width="1.8"/>
+    <line x1="820" y1="405" x2="945" y2="360" stroke="rgba(244,114,182,0.42)" stroke-width="1.3"/>
+    <line x1="570" y1="250" x2="720" y2="230" stroke="url(#edgeGrad)" stroke-width="1.8"/>
+    <line x1="720" y1="230" x2="860" y2="255" stroke="url(#edgeGrad)" stroke-width="1.8"/>
+    <line x1="555" y1="290" x2="720" y2="230" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
+    <line x1="885" y1="290" x2="720" y2="230" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"/>
+
+    <!-- Highlighted vertical dependency conduits -->
+    <path d="M 430 490 C 460 430, 480 410, 490 365 C 520 320, 540 295, 570 250" stroke="url(#edgeGrad)" stroke-width="2" stroke-opacity="0.8"/>
+    <path d="M 720 560 L 720 435 L 720 230" stroke="url(#edgeGrad)" stroke-width="2.4" stroke-opacity="0.9"/>
+    <path d="M 1015 485 C 985 430, 965 405, 945 360 C 915 315, 895 290, 860 255" stroke="url(#edgeGrad)" stroke-width="2" stroke-opacity="0.8"/>
+    <path d="M 520 535 L 820 405" stroke="rgba(96,165,250,0.24)" stroke-width="1.1" stroke-dasharray="4 6"/>
+    <path d="M 920 520 L 620 400" stroke="rgba(244,114,182,0.24)" stroke-width="1.1" stroke-dasharray="4 6"/>
+
+    <!-- Outer peripheral satellite links -->
+    <line x1="190" y1="310" x2="380" y2="480" stroke="rgba(96,165,250,0.18)" stroke-width="1"/>
+    <line x1="190" y1="310" x2="570" y2="250" stroke="rgba(96,165,250,0.22)" stroke-width="1"/>
+    <line x1="1250" y1="295" x2="1060" y2="475" stroke="rgba(244,114,182,0.18)" stroke-width="1"/>
+    <line x1="1250" y1="295" x2="860" y2="255" stroke="rgba(244,114,182,0.22)" stroke-width="1"/>
+    <line x1="1120" y1="150" x2="860" y2="255" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <line x1="310" y1="155" x2="570" y2="250" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  </g>
+
+  <!-- Glowing Vertices (Nodes) -->
+  <!-- Peripheral ambient nodes -->
+  <g>
+    <circle cx="190" cy="310" r="4" fill="#60a5fa" opacity="0.7" filter="url(#glow)"/>
+    <circle cx="1250" cy="295" r="4" fill="#f472b6" opacity="0.7" filter="url(#glow)"/>
+    <circle cx="310" cy="155" r="3" fill="#93c5fd" opacity="0.55"/>
+    <circle cx="1120" cy="150" r="3" fill="#f9a8d4" opacity="0.55"/>
+  </g>
+
+  <!-- Bottom Layer Nodes (Cloud / Infra) -->
+  <g>
+    <circle cx="380" cy="480" r="6" fill="#0d1322" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="430" cy="490" r="4.5" fill="#60a5fa" filter="url(#glow)"/>
+    <circle cx="520" cy="535" r="7" fill="#0d1322" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="620" cy="570" r="5" fill="#818cf8" filter="url(#glow)"/>
+    <circle cx="720" cy="560" r="8.5" fill="#111827" stroke="url(#edgeGrad)" stroke-width="2.2" filter="url(#glow)"/>
+    <circle cx="720" cy="560" r="3" fill="#ffffff"/>
+    <circle cx="810" cy="565" r="5" fill="#c084fc" filter="url(#glow)"/>
+    <circle cx="920" cy="520" r="7" fill="#0d1322" stroke="#f472b6" stroke-width="2"/>
+    <circle cx="1015" cy="485" r="4.5" fill="#ec4899" filter="url(#glow)"/>
+    <circle cx="1060" cy="475" r="6" fill="#0d1322" stroke="#f472b6" stroke-width="2"/>
+  </g>
+
+  <!-- Middle Layer Nodes (Applications & Shared Pools) -->
+  <g>
+    <circle cx="490" cy="365" r="8" fill="#0b1220" stroke="#60a5fa" stroke-width="2.2" filter="url(#glow)"/>
+    <circle cx="490" cy="365" r="2.8" fill="#dbeafe"/>
+    <circle cx="620" cy="400" r="9.5" fill="#0b1220" stroke="#818cf8" stroke-width="2.4" filter="url(#glow)"/>
+    <circle cx="620" cy="400" r="3.4" fill="#e0e7ff"/>
+    <circle cx="720" cy="435" r="13" fill="#0f172a" stroke="url(#edgeGrad)" stroke-width="2.6" filter="url(#softGlow)"/>
+    <circle cx="720" cy="435" r="4.5" fill="#ffffff"/>
+    <circle cx="820" cy="405" r="9.5" fill="#0b1220" stroke="#c084fc" stroke-width="2.4" filter="url(#glow)"/>
+    <circle cx="820" cy="405" r="3.4" fill="#f3e8ff"/>
+    <circle cx="945" cy="360" r="8" fill="#0b1220" stroke="#f472b6" stroke-width="2.2" filter="url(#glow)"/>
+    <circle cx="945" cy="360" r="2.8" fill="#fce7f3"/>
+  </g>
+
+  <!-- Top Layer Nodes (Business Value & Core Focal Hub) -->
+  <g>
+    <circle cx="570" cy="250" r="9" fill="#0b1220" stroke="#60a5fa" stroke-width="2.3" filter="url(#glow)"/>
+    <circle cx="570" cy="250" r="3" fill="#ffffff"/>
+    <circle cx="555" cy="290" r="5" fill="#60a5fa" opacity="0.85"/>
+    <circle cx="885" cy="290" r="5" fill="#f472b6" opacity="0.85"/>
+    <circle cx="860" cy="255" r="9" fill="#0b1220" stroke="#f472b6" stroke-width="2.3" filter="url(#glow)"/>
+    <circle cx="860" cy="255" r="3" fill="#ffffff"/>
+
+    <!-- Hero Apex Hub -->
+    <circle cx="720" cy="230" r="28" fill="none" stroke="url(#edgeGrad)" stroke-width="1.2" opacity="0.5"/>
+    <circle cx="720" cy="230" r="18" fill="#0b1220" stroke="url(#edgeGrad)" stroke-width="2.8" filter="url(#softGlow)"/>
+    <circle cx="720" cy="230" r="6" fill="#ffffff"/>
+  </g>
+
+  <!-- Clean Atmospheric Vignette -->
+  <rect width="1440" height="900" fill="url(#bottomFade)"/>
+</svg>

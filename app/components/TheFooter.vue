@@ -27,8 +27,8 @@
                         Got an idea on your hands? <span class="headline-muted">Let’s talk.</span>
                     </h2>
                     <div class="footer-cta-btn-wrap story-step story-slide-up">
-                        <NuxtLink to="/contact" class="footer-btn">
-                            GET IN TOUCH
+                        <NuxtLink :to="isContactPage ? '/resume' : '/contact'" class="footer-btn">
+                            {{ isContactPage ? 'VIEW RESUME' : 'GET IN TOUCH' }}
                         </NuxtLink>
                     </div>
                 </div>
@@ -49,6 +49,7 @@
                 <div class="bottom-col">
                     <a :href="'mailto:' + email" class="bottom-link">{{ email }}</a>
                     <NuxtLink to="/privacy" class="bottom-link">Privacy policy</NuxtLink>
+                    <NuxtLink to="/terms" class="bottom-link">Terms of service</NuxtLink>
                 </div>
 
                 <div class="bottom-col bottom-col-social">
@@ -99,6 +100,7 @@
 <script setup lang="ts">
 const route = useRoute();
 const isHomePage = computed(() => route.path === '/');
+const isContactPage = computed(() => route.path.replace(/\/$/, '') === '/contact');
 const { resume } = useResume();
 
 const email = computed(() => resume.value?.basics?.email || 'patilpushkarp@gmail.com');

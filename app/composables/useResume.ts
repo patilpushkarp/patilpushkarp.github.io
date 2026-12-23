@@ -32,6 +32,7 @@ export interface Basics {
     profiles: Profile[];
     stats?: Stats;
     purpose?: Purpose;
+    about_me?: string[];
 }
 
 export interface Category {
